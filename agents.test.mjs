@@ -33,3 +33,11 @@ test('an empty folder gives an empty office, and the server only answers this co
     for (const path of ['/agents.mjs', '/..%2f..%2fpackage.json', '/src/..%2f..%2fserver.mjs']) assert.equal((await fetch(url + path)).status, 404, path);
   } finally { await new Promise(resolve => server.close(resolve)); await rm(folder, {recursive:true, force:true, maxRetries:5, retryDelay:100}); }
 });
+
+import {spanish, action} from './src/lang.js';
+test('language override and activity labels', () => {
+  assert.ok(spanish('', 'es-MX'));
+  assert.ok(!spanish('?lang=en', 'es'));
+  assert.ok(spanish('?lang=es', 'fr'));
+  assert.equal(action('Reading file.js'), 'Leyendo file.js');
+});

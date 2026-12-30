@@ -1,5 +1,6 @@
 // The office: every AI agent working on your project gets a desk.
 // Names, tasks and steps come from /office.json (see agents.mjs). The lines they say are jokes.
+import {es} from './lang.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {createRobot, looks} from './robot.js';
@@ -7,7 +8,7 @@ import {createRobot, looks} from './robot.js';
 const HALF = 9, FRONT = 13, END = -15, TOP = 4.4, ROWS = [8, 3.8, -.4, -4.6, -8.8];
 const SANS = '"Segoe UI",Arial,sans-serif', NARROW = '"Arial Narrow",Impact,Arial,sans-serif';
 // Doors open a link. Change them to your repo, your staging site, your board…
-const DOORS = [{mode:'https://github.com', name:'GITHUB', x:-5.6}, {mode:'http://localhost:3000', name:'YOUR APP', x:0}, {mode:'https://news.ycombinator.com', name:'PROCRASTINATE', x:5.6}];
+const DOORS = [{mode:'https://github.com', name:'GITHUB', x:-5.6}, {mode:'http://localhost:3000', name:(es ? 'TU APP' : 'YOUR APP'), x:0}, {mode:'https://news.ycombinator.com', name:(es ? 'PROCRASTINAR' : 'PROCRASTINATE'), x:5.6}];
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
 export function getMap() {
@@ -47,15 +48,15 @@ function wrap(ctx, text, width, limit) {
 }
 function ago(time, now) {
   const m = Math.max(0, (now - time) / 6e4);
-  return m < 1 ? 'now' : m < 60 ? `${Math.floor(m)} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} d ago`;
+  return (es ? m < 1 ? 'ahora' : m < 60 ? `hace ${Math.floor(m)} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : `hace ${Math.floor(m / 1440)} ${m < 2880 ? 'día' : 'días'}` : m < 1 ? 'now' : m < 60 ? `${Math.floor(m)} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} d ago`);
 }
 
 const SAY = {
-  busy:["I'm on it, I'm on it!", "It's compiling!", 'HR will hear about this.', "I can't think like this!", 'Almost done. For real this time.', "I'm typing as fast as I can!"],
-  rest:['Huh? My turn already?', "I'm on my break.", 'Five more minutes…', "Give me a task and I'll start."],
-  codex:['I ran out of quota.', 'I was re-reading the whole chat…', 'Wake me when the limit resets.'],
-  other:['Nobody gave me a task yet.', 'I just got here.', 'Where is the coffee?'],
-  shot:['Ouch!', 'That is a workplace violation!', 'I had unsaved changes!', 'Undo! Undo!', 'I quit!', 'That was not in the prompt!']
+  busy:(es ? ['¡Ya voy, ya voy!', '¡Estoy compilando!', 'Eso va para Recursos Humanos.', '¡Así no se me ocurre nada!', '¡Casi termino, de verdad!', '¡Tecleo lo más rápido que puedo!'] : ["I'm on it, I'm on it!", "It's compiling!", 'HR will hear about this.', "I can't think like this!", 'Almost done. For real this time.', "I'm typing as fast as I can!"]),
+  rest:(es ? ['¿Eh? ¿Ya es mi turno?', 'Estoy en mi descanso.', 'Cinco minutos más…', 'Dame una tarea y me pongo.'] : ['Huh? My turn already?', "I'm on my break.", 'Five more minutes…', "Give me a task and I'll start."]),
+  codex:(es ? ['Me quedé sin cuota.', 'Estaba releyendo todo el chat…', 'Despiértame cuando haya cuota.'] : ['I ran out of quota.', 'I was re-reading the whole chat…', 'Wake me when the limit resets.']),
+  other:(es ? ['Todavía no me han dado tarea.', 'Yo acabo de llegar.', '¿Dónde está el café?'] : ['Nobody gave me a task yet.', 'I just got here.', 'Where is the coffee?']),
+  shot:(es ? ['¡Ay!', '¡Eso es acoso laboral!', '¡Tenía cambios sin guardar!', '¡Deshacer! ¡Deshacer!', '¡Voy a renunciar!', '¡Eso no estaba en el contrato!'] : ['Ouch!', 'That is a workplace violation!', 'I had unsaved changes!', 'Undo! Undo!', 'I quit!', 'That was not in the prompt!'])
 };
 
 export function createOffice(stage, sound) {
@@ -209,8 +210,8 @@ export function createOffice(stage, sound) {
   // ---------- Whiteboard ----------
   const board = canvas(1792, 896);
   plane(new T.MeshBasicMaterial({map:board.texture}), 6.6, 3.3, 0, 2.05, FRONT - .05, 0, Math.PI);
-  sign('SHIP IT', 3.4, 1.53, -6.4, 2.2, FRONT - .05, Math.PI, 250);
-  sign('NO MOCKS', 3.4, 1.53, 6.4, 2.2, FRONT - .05, Math.PI, 220, '#69efe8');
+  sign((es ? 'LISTO' : 'SHIP IT'), 3.4, 1.53, -6.4, 2.2, FRONT - .05, Math.PI, 250);
+  sign((es ? 'SIN SIMULAR' : 'NO MOCKS'), 3.4, 1.53, 6.4, 2.2, FRONT - .05, Math.PI, 220, '#69efe8');
 
   // ---------- Desks ----------
   // The second row fills up first: it is the one you see when you walk in.
@@ -251,12 +252,12 @@ export function createOffice(stage, sound) {
     ctx.fillStyle = person ? tint(person.kind) : '#3a474b'; ctx.fillRect(0, 0, 14, 288); ctx.fillRect(0, 278, 896, 10);
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
     ctx.fillStyle = person ? '#fff' : '#6f7d80'; ctx.font = `900 92px ${NARROW}`;
-    ctx.fillText(person ? person.name : 'Free desk', 48, 102);
+    ctx.fillText(person ? person.name : (es ? 'Mesa libre' : 'Free desk'), 48, 102);
     if (person) {
       ctx.fillStyle = person.working ? '#5cf2a0' : '#7d898c';
       ctx.beginPath(); ctx.arc(832, 66, 19, 0, 7); ctx.fill();
       ctx.font = `600 56px ${SANS}`; ctx.fillStyle = person.working ? '#ffd08a' : '#b9c4c4';
-      const task = person.task || person.doing || 'On a break';
+      const task = person.task || person.doing || (es ? 'En descanso' : 'On a break');
       wrap(ctx, task, 800, 2).forEach((r, i) => ctx.fillText(r, 48, 176 + i * 62));
     }
     texture.needsUpdate = true;
@@ -268,7 +269,7 @@ export function createOffice(stage, sound) {
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
     ctx.fillStyle = color; ctx.fillRect(0, 0, 768, 62);
     ctx.fillStyle = '#0a1215'; ctx.font = `800 32px ${SANS}`;
-    ctx.fillText(person.working ? 'WORKING' : person.time ? 'ON A BREAK · ' + ago(person.time, now) : 'WAITING', 24, 43);
+    ctx.fillText((es ? person.working ? 'TRABAJANDO' : person.time ? 'EN DESCANSO · ' + ago(person.time, now) : 'EN ESPERA' : person.working ? 'WORKING' : person.time ? 'ON A BREAK · ' + ago(person.time, now) : 'WAITING'), 24, 43);
     const done = person.plan.filter(i => i.status === 'completed').length, total = person.plan.length;
     if (person.working) {
       ctx.fillStyle = '#e9f1ee'; ctx.font = `600 34px ${SANS}`;
@@ -286,7 +287,7 @@ export function createOffice(stage, sound) {
       });
     } else {
       ctx.fillStyle = '#8fa1a2'; ctx.font = `600 38px ${SANS}`;
-      wrap(ctx, person.task ? 'Last task: ' + person.task : person.working ? 'No step list' : 'No task assigned', 700, 3).forEach((r, i) => ctx.fillText(r, 24, 232 + i * 50));
+      wrap(ctx, (es ? person.task ? 'Última tarea: ' + person.task : person.working ? 'Sin lista de pasos' : 'Sin tarea asignada' : person.task ? 'Last task: ' + person.task : person.working ? 'No step list' : 'No task assigned'), 700, 3).forEach((r, i) => ctx.fillText(r, 24, 232 + i * 50));
       if (!person.working) { ctx.fillStyle = color; ctx.font = `900 74px ${NARROW}`; ctx.fillText('z'.repeat(1 + Math.floor(time) % 3), 640, 440); }
     }
     texture.needsUpdate = true;
@@ -297,7 +298,7 @@ export function createOffice(stage, sound) {
     ctx.strokeStyle = '#ffb34d'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, 1784, 888);
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
     const title = (text, x) => { ctx.fillStyle = '#ffb34d'; ctx.font = `italic 900 62px ${NARROW}`; ctx.fillText(text, x, 92); };
-    title('UP NEXT', 56); title('LATEST COMMITS', 948);
+    title((es ? 'SIGUIENTE PASO' : 'UP NEXT'), 56); title((es ? 'ÚLTIMOS AVANCES' : 'LATEST COMMITS'), 948);
     let y = 158;
     data.next.slice(0, 4).forEach((text, i) => {
       ctx.font = `600 35px ${SANS}`; ctx.fillStyle = i ? '#cfdad6' : '#fff';
@@ -315,7 +316,7 @@ export function createOffice(stage, sound) {
     const t = ticker.ctx;
     t.fillStyle = '#0c1416'; t.fillRect(0, 0, 2048, 112);
     t.textAlign = 'center'; t.textBaseline = 'middle'; t.fillStyle = '#69efe8'; t.font = `700 50px ${SANS}`;
-    t.fillText(wrap(t, `${data.total} commits  ·  ${data.people.filter(p => p.working).length} of ${data.people.length} agents working`, 1980, 1)[0], 1024, 58);
+    t.fillText(wrap(t, (es ? `${data.total} cambios  ·  ${data.people.filter(p => p.working).length} de ${data.people.length} agentes trabajando` : `${data.total} commits  ·  ${data.people.filter(p => p.working).length} of ${data.people.length} agents working`), 1980, 1)[0], 1024, 58);
     ticker.texture.needsUpdate = true;
   }
 
@@ -350,7 +351,7 @@ export function createOffice(stage, sound) {
   const gunRoot = stage.camera.getObjectByName('First-person hand'), eye = new T.Vector3(), ray = new T.Ray(), hitAt = new T.Vector3(), sphere = new T.Sphere();
   function complain() {
     complaints++;
-    if (complaints % 3 === 0) { note = `HR: complaint #${complaints} has been filed (and ignored)`; noteLeft = 2.6; }
+    if (complaints % 3 === 0) { note = (es ? `Recursos Humanos: queja n.º ${complaints} archivada` : `HR: complaint #${complaints} has been filed (and ignored)`); noteLeft = 2.6; }
   }
   function closest(me, yaw) {
     let best = null, reach = 2.3;
@@ -374,7 +375,7 @@ export function createOffice(stage, sound) {
       const {robot, person} = desk, step = person.plan.findIndex(i => i.status === 'in_progress') + 1;
       robot.shove(null, Math.atan2(-(me.pos[0] - desk.side * 6.72), -(me.pos[2] - desk.z)));
       sound.play('slap');
-      const lines = person.working ? [...SAY.busy, ...(step ? [`I'm on step ${step} of ${person.plan.length}!`, `Step ${step} of ${person.plan.length}, boss!`] : [])] : [...SAY.rest, ...(SAY[person.kind] || SAY.other), ...(SAY[person.kind] || SAY.other)];
+      const lines = person.working ? [...SAY.busy, ...(step ? (es ? [`¡Voy en el paso ${step} de ${person.plan.length}!`, `¡Voy en el paso ${step} de ${person.plan.length}!`] : [`I'm on step ${step} of ${person.plan.length}!`, `Step ${step} of ${person.plan.length}, boss!`]) : [])] : [...SAY.rest, ...(SAY[person.kind] || SAY.other), ...(SAY[person.kind] || SAY.other)];
       speak(desk, pick(lines));
       complain();
     },

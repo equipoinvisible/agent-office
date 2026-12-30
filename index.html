@@ -32,6 +32,19 @@
   <p id="demo" hidden>Demo with made-up agents. Run <kbd>node server.mjs path/to/your/project</kbd> to see yours.</p>
   <button id="go">Walk in</button>
 </section>
+<script type="module">
+import {es} from './src/lang.js';
+if (es) {
+  document.documentElement.lang = 'es';
+  document.title = document.querySelector('h1').textContent = 'Oficina de agentes';
+  document.querySelector('#go').textContent = 'Entrar';
+  document.querySelector('#dart').textContent = 'Dardo';
+  const [intro, keys, demo] = document.querySelectorAll('#menu p');
+  intro.textContent = 'Tus agentes de programación en sus mesas, con lo que hacen ahora mismo. ¿Van lentos? Motívalos.';
+  keys.innerHTML = '<kbd>WASD</kbd> caminar · <kbd>Shift</kbd> correr · <kbd>Clic</kbd> o <kbd>E</kbd> motivar · <kbd>Clic derecho</kbd> o <kbd>F</kbd> lanzar un dardo';
+  demo.innerHTML = 'Demo con agentes ficticios. Ejecuta <kbd>node server.mjs ruta/a/tu/proyecto</kbd> para ver los tuyos.';
+}
+</script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

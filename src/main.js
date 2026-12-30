@@ -1,4 +1,5 @@
 // First-person walk around the office. Moves the camera, plays sounds and feeds fresh data to office.js.
+import {es, localize} from './lang.js';
 import * as T from 'three';
 import {createOffice} from './office.js';
 import {createSound} from './sound.js';
@@ -124,8 +125,8 @@ function loop(time) {
   office.strike(events, 0);
   office.show({}, me, yaw, pitch, dt, 0, events);
   const near = playing && office.reach(me, yaw), door = playing && office.ahead(me);
-  $('hint').textContent = me.note || (near ? `${touch ? 'Tap' : 'E or click'}: motivate ${near.person.name}` : door ? `${touch ? 'Tap' : 'E'}: open ${door}` : '');
-  $('hr').textContent = office.complaints ? `HR complaints: ${office.complaints}` : '';
+  $('hint').textContent = me.note || (near ? es ? `${touch ? 'Toca' : 'E o clic'}: motivar a ${near.person.name}` : `${touch ? 'Tap' : 'E or click'}: motivate ${near.person.name}` : door ? es ? `${touch ? 'Toca' : 'E'}: abrir ${door}` : `${touch ? 'Tap' : 'E'}: open ${door}` : '');
+  $('hr').textContent = office.complaints ? es ? `Quejas a RR. HH.: ${office.complaints}` : `HR complaints: ${office.complaints}` : '';
 }
 
 // ---------- Data ----------
@@ -135,8 +136,8 @@ async function follow() {
     if (!live) throw 0;
     const reply = await fetch('office.json');
     if (!reply.ok) throw 0;
-    office.update(await reply.json());
-  } catch { live = false; $('demo').hidden = false; office.update(demo(Date.now())); }
+    office.update(localize(await reply.json()));
+  } catch { live = false; $('demo').hidden = false; office.update(localize(demo(Date.now()))); }
   setTimeout(follow, live ? 1500 : 2500);
 }
 // ?shot: fixed view used by the screenshots in the README.
