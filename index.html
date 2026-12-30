@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent Office</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#0b1214; color:#f3f7f4; font:16px/1.45 "Segoe UI",system-ui,sans-serif }
+  [hidden] { display:none !important }
+  #view { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none }
+  #aim { position:fixed; left:50%; top:50%; width:6px; height:6px; margin:-3px; border-radius:50%; background:#fff9; pointer-events:none }
+  #hint { position:fixed; left:16px; right:16px; bottom:max(28px,env(safe-area-inset-bottom)); text-align:center; font-weight:700; text-shadow:0 2px 8px #000; pointer-events:none }
+  #hr { position:fixed; right:16px; top:max(14px,env(safe-area-inset-top)); font-weight:700; color:#ffb34d; text-shadow:0 1px 6px #000; pointer-events:none }
+  #menu { position:fixed; inset:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; gap:14px; padding:24px max(24px,7vw) max(40px,8vh); background:linear-gradient(0deg,#0b1214f2 0,#0b121466 55%,#0b121400) }
+  h1 { margin:0; font:italic 900 clamp(44px,9vw,104px)/.9 "Arial Narrow",Impact,Arial,sans-serif; text-transform:uppercase; color:#ffb34d }
+  #menu p { margin:0; max-width:46ch } #demo { color:#69efe8 }
+  button { font:800 18px "Segoe UI",system-ui,sans-serif; min-height:52px; padding:0 26px; border:0; border-radius:10px; background:#ffb34d; color:#1a1206; cursor:pointer }
+  button:focus-visible { outline:3px solid #69efe8; outline-offset:3px }
+  #dart { position:fixed; right:20px; bottom:max(84px,env(safe-area-inset-bottom)) }
+  kbd { font:inherit; font-weight:800; color:#ffb34d }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="aim"></div><div id="hint" role="status"></div><div id="hr"></div>
+<button id="dart" hidden>Dart</button>
+<section id="menu">
+  <h1>Agent Office</h1>
+  <p>Your coding agents, at their desks, doing what they are really doing right now. Slow today? Motivate them.</p>
+  <p><kbd>WASD</kbd> walk · <kbd>Shift</kbd> run · <kbd>Click</kbd> or <kbd>E</kbd> motivate · <kbd>Right click</kbd> or <kbd>F</kbd> foam dart</p>
+  <p id="demo" hidden>Demo with made-up agents. Run <kbd>node server.mjs path/to/your/project</kbd> to see yours.</p>
+  <button id="go">Walk in</button>
+</section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
