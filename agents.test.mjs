@@ -31,5 +31,5 @@ test('an empty folder gives an empty office, and the server only answers this co
     assert.equal((await fetch(url + '/office.json')).status, 200);
     assert.equal((await fetch(url + '/office.json', {headers:{'sec-fetch-site':'cross-site'}})).status, 403);
     for (const path of ['/agents.mjs', '/..%2f..%2fpackage.json', '/src/..%2f..%2fserver.mjs']) assert.equal((await fetch(url + path)).status, 404, path);
-  } finally { server.close(); await rm(folder, {recursive:true, force:true}); }
+  } finally { await new Promise(resolve => server.close(resolve)); await rm(folder, {recursive:true, force:true, maxRetries:5, retryDelay:100}); }
 });

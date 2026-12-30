@@ -31,9 +31,9 @@ On a phone: left thumb walks, right thumb looks, tap to motivate.
 
 ## If the office runs slowly
 
-Agent Office is a 3D scene. Hardware acceleration can improve performance, but results vary by device.
+Agent Office is a 3D scene. Hardware acceleration can improve performance, but results vary by device. It requests a high-performance GPU for WebGL, but the browser and operating system choose the renderer.
 
-In Chrome, open `chrome://gpu` and check WebGL. "Hardware accelerated" means it is using hardware; "Software only" means it is not.
+In Chrome, open `chrome://gpu` and check WebGL. "Hardware accelerated" means it is using hardware; "Software only" means it is not. In Edge, check `edge://gpu`.
 
 If WebGL is software-only, check Chrome Settings > System > Use graphics acceleration when available, then relaunch Chrome. If it is still unavailable, check your graphics driver and browser support. Other browsers have similar settings.
 

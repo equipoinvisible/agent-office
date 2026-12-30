@@ -5,7 +5,7 @@ import {createSound} from './sound.js';
 import {demo} from './demo.js';
 
 const $ = id => document.getElementById(id), touch = matchMedia('(pointer:coarse)').matches;
-const renderer = new T.WebGLRenderer({canvas:$('view'), antialias:true});
+const renderer = new T.WebGLRenderer({canvas:$('view'), antialias:true, powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
