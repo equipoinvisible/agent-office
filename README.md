@@ -29,6 +29,14 @@ Open http://127.0.0.1:7920.
 
 On a phone: left thumb walks, right thumb looks, tap to motivate.
 
+## If the office runs slowly
+
+Agent Office is a 3D scene. Hardware acceleration can improve performance, but results vary by device.
+
+In Chrome, open `chrome://gpu` and check WebGL. "Hardware accelerated" means it is using hardware; "Software only" means it is not.
+
+If WebGL is software-only, check Chrome Settings > System > Use graphics acceleration when available, then relaunch Chrome. If it is still unavailable, check your graphics driver and browser support. Other browsers have similar settings.
+
 ## What it reads, and what it never shows
 
 Everything stays on your computer: the server answers `127.0.0.1` only and refuses requests from other websites.
