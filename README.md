@@ -1,5 +1,7 @@
 # Agent Office
 
+**English** · [Español](README.es.md)
+
 **Your coding agents, at their desks, doing what they are really doing right now. Slow today? Slap them.**
 
 ![Walking up to Claude Code and motivating it](docs/office.gif)
