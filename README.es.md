@@ -4,7 +4,7 @@
 
 **Tus agentes de programación, en sus escritorios, haciendo lo que de verdad están haciendo ahora mismo. ¿Lentos hoy? Dales una cachetada.**
 
-La interfaz está en inglés por ahora.
+Habla español e inglés: usa el idioma de tu navegador, o agrega `--lang es` o `--lang en`.
 
 ![Acercándose a Claude Code para motivarlo](docs/office.gif)
 

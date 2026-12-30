@@ -4,7 +4,7 @@
   "description": "A first-person 3D office where each coding agent working on your project sits at a desk with its real task on the monitor. Slap it if it is slow.",
   "type": "module",
   "bin": { "agent-office": "server.mjs" },
-  "files": ["index.html", "server.mjs", "agents.mjs", "src", "README.md", "LICENSE"],
+  "files": ["index.html", "server.mjs", "agents.mjs", "src", "README.md", "README.es.md", "LICENSE"],
   "scripts": { "start": "node server.mjs", "demo": "node server.mjs --demo", "test": "node --test" },
   "engines": { "node": ">=20" },
   "keywords": ["claude-code", "codex", "ai-agents", "threejs", "dashboard", "visualization"],
